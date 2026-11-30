@@ -59,7 +59,7 @@ class ErrorHandler:
             token=token,
             contexto=contexto
         )
-        if error_codigo.nivel == NivelError.WARNING:
+        if error.nivel == NivelError.WARNING:
             self.add_warning(error)
         else:
             self.add_error(error)

@@ -286,12 +286,17 @@ class Scanner:
 
         text = self.fuente[self.inicio:self.actual]
 
+        try:
+            value = float(text) if '.' in text else int(text)
+        except ValueError:
+            self.error_handler.report_invalid_number(text, self.linea_inicio, self.columna_inicio, self.inicio)
+            return
+
         # Ceros a la izquierda (007): es una advertencia, el número sí se acepta
         parte_entera = text.split('.')[0]
         if len(parte_entera) > 1 and parte_entera.startswith('0'):
             self.error_handler.report_leading_zeros(text, self.linea_inicio, self.columna_inicio, self.inicio)
 
-        value = float(text) if '.' in text else int(text)
         self.add_token(TokenType.NUMERO, value)
 
     def string(self):

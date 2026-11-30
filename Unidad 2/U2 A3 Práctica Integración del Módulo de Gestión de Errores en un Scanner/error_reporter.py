@@ -34,11 +34,10 @@ class ErrorReporter:
         tabulador donde la línea original tiene tabulador y un espacio en los
         demás caracteres, así el puntero queda alineado aunque haya tabs.
         """
-        prefijo = linea[:max(0, columna - 1)]
+        ancho = max(0, columna - 1)
+        prefijo = linea[:ancho]
         relleno = ''.join('\t' if ch == '\t' else ' ' for ch in prefijo)
-        # Si el error está después del último carácter (ej. fin de línea)
-        relleno += ' ' * max(0, columna - 1 - len(prefijo))
-        return relleno + '^'
+        return relleno.ljust(ancho) + '^'
 
     # =================================================================
     # FORMATO
@@ -75,7 +74,7 @@ class ErrorReporter:
 
     @staticmethod
     def formatear(error: CompilerError, source_code: Optional[str] = None) -> str:
-        if source_code:
+        if source_code is not None:
             return ErrorReporter.format_error_with_context(error, source_code)
         return ErrorReporter.format_error(error)
 

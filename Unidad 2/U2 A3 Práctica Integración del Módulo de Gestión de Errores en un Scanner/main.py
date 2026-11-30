@@ -94,9 +94,8 @@ def analizar(titulo: str, code: str, max_errores: int) -> bool:
     if error_handler.has_errores:
         print("\n⚠ El análisis léxico encontró errores. La ejecución posterior se ha detenido.")
         return False
-    else:
-        print("\n✅ Análisis léxico completado sin errores.")
-        return True
+    print("\n✅ Análisis léxico completado sin errores.")
+    return True
 
 
 def main():

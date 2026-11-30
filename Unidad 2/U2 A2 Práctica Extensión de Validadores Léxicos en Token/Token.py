@@ -166,96 +166,96 @@ class Token:
 
     # Aritméticos:  +  -  *  /  %
     def is_addition(self) -> bool:
-        return self.matches(TokenType.SUMA, "+")
+        return self.is_type(TokenType.SUMA) and self.has_value("+")
 
     def is_subtraction(self) -> bool:
-        return self.matches(TokenType.RESTA, "-")
+        return self.is_type(TokenType.RESTA) and self.has_value("-")
 
     def is_multiplication(self) -> bool:
-        return self.matches(TokenType.MULTIPLICACION, "*")
+        return self.is_type(TokenType.MULTIPLICACION) and self.has_value("*")
 
     def is_division(self) -> bool:
-        return self.matches(TokenType.DIVISION, "/")
+        return self.is_type(TokenType.DIVISION) and self.has_value("/")
 
     def is_modulo(self) -> bool:
-        return self.matches(TokenType.MODULO, "%")
+        return self.is_type(TokenType.MODULO) and self.has_value("%")
 
     # Comparación:  ==  !=  <  >  <=  >=
     def is_equal(self) -> bool:
-        return self.matches(TokenType.IGUAL, "==")
+        return self.is_type(TokenType.IGUAL) and self.has_value("==")
 
     def is_different(self) -> bool:
-        return self.matches(TokenType.DIFERENTE, "!=")
+        return self.is_type(TokenType.DIFERENTE) and self.has_value("!=")
 
     def is_less(self) -> bool:
-        return self.matches(TokenType.MENOR, "<")
+        return self.is_type(TokenType.MENOR) and self.has_value("<")
 
     def is_greater(self) -> bool:
-        return self.matches(TokenType.MAYOR, ">")
+        return self.is_type(TokenType.MAYOR) and self.has_value(">")
 
     def is_less_equal(self) -> bool:
-        return self.matches(TokenType.MENOR_IGUAL, "<=")
+        return self.is_type(TokenType.MENOR_IGUAL) and self.has_value("<=")
 
     def is_greater_equal(self) -> bool:
-        return self.matches(TokenType.MAYOR_IGUAL, ">=")
+        return self.is_type(TokenType.MAYOR_IGUAL) and self.has_value(">=")
 
     # Lógicos:  y  o  !
     def is_and(self) -> bool:
-        return self.matches(TokenType.AND, "y")
+        return self.is_type(TokenType.AND) and self.has_value("y")
 
     def is_or(self) -> bool:
-        return self.matches(TokenType.OR, "o")
+        return self.is_type(TokenType.OR) and self.has_value("o")
 
     def is_not(self) -> bool:
-        return self.matches(TokenType.NOT, "!")
+        return self.is_type(TokenType.NOT) and self.has_value("!")
 
     # ---------- DELIMITADORES:  ,  .  ;  : ----------
 
     def is_comma(self) -> bool:
-        return self.matches(TokenType.COMA, ",")
+        return self.is_type(TokenType.COMA) and self.has_value(",")
 
     def is_dot(self) -> bool:
-        return self.matches(TokenType.PUNTO, ".")
+        return self.is_type(TokenType.PUNTO) and self.has_value(".")
 
     def is_semicolon(self) -> bool:
-        return self.matches(TokenType.PUNTO_COMA, ";")
+        return self.is_type(TokenType.PUNTO_COMA) and self.has_value(";")
 
     def is_colon(self) -> bool:
-        return self.matches(TokenType.DOSPUNTOS, ":")
+        return self.is_type(TokenType.DOSPUNTOS) and self.has_value(":")
 
     # ---------- AGRUPACIÓN:  ( )  { }  [ ] ----------
 
     def is_left_paren(self) -> bool:
-        return self.matches(TokenType.PAREN_IZQ, "(")
+        return self.is_type(TokenType.PAREN_IZQ) and self.has_value("(")
 
     def is_right_paren(self) -> bool:
-        return self.matches(TokenType.PAREN_DER, ")")
+        return self.is_type(TokenType.PAREN_DER) and self.has_value(")")
 
     def is_left_brace(self) -> bool:
-        return self.matches(TokenType.LLAVE_IZQ, "{")
+        return self.is_type(TokenType.LLAVE_IZQ) and self.has_value("{")
 
     def is_right_brace(self) -> bool:
-        return self.matches(TokenType.LLAVE_DER, "}")
+        return self.is_type(TokenType.LLAVE_DER) and self.has_value("}")
 
     def is_left_bracket(self) -> bool:
-        return self.matches(TokenType.CORCHETE_IZQ, "[")
+        return self.is_type(TokenType.CORCHETE_IZQ) and self.has_value("[")
 
     def is_right_bracket(self) -> bool:
-        return self.matches(TokenType.CORCHETE_DER, "]")
+        return self.is_type(TokenType.CORCHETE_DER) and self.has_value("]")
 
     # ---------- PALABRAS CLAVE DE CIERRE ----------
 
     def is_end_if(self) -> bool:
-        return self.matches(TokenType.FIN_SI, "fin_si")
+        return self.is_type(TokenType.FIN_SI) and self.has_value("fin_si")
 
     def is_end_while(self) -> bool:
-        return self.matches(TokenType.FIN_MIENTRAS, "fin_mientras")
+        return self.is_type(TokenType.FIN_MIENTRAS) and self.has_value("fin_mientras")
 
     def is_end_for(self) -> bool:
-        return self.matches(TokenType.FIN_PARA, "fin_para")
+        return self.is_type(TokenType.FIN_PARA) and self.has_value("fin_para")
 
     def is_end_repeat(self) -> bool:
-        return self.matches(TokenType.FIN_REPETIR, "fin_repetir")
+        return self.is_type(TokenType.FIN_REPETIR) and self.has_value("fin_repetir")
 
     def is_closing_keyword(self) -> bool:
         return self.type in [
